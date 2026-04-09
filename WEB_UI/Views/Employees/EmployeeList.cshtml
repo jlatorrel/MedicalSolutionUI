@@ -1,0 +1,57 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor Accessor
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
+    <script src="~/js/pages/employees/griddefinition.js"></script>
+    <script src="~/js/pages/employees/employeelist.js"></script>
+}
+
+<div class="text-center">
+    <h6 class="display-4">Todos los empleados</h6>
+
+    <div id="myGrid" style="height: 300px; width: 90%; margin: 0 auto;" class="ag-theme-alpine"></div>
+</div>
+
+<div class="form-group">
+    <div class="text-center">
+        <h6 class="display-4">Detalles del empleado</h6>
+    </div>
+
+    <form id="frmEmployees">
+        <div>
+            <label for="txtSecurityId">No. Identificación:</label>
+            <input id="txtSecurityId" type="text" readonly="readonly" class="form-control" />
+        </div>
+
+        <div>
+            <label for="txtName">Nombre:</label>
+            <input id="txtName" type="text" readonly="readonly" class="form-control" />
+        </div>
+
+        <div>
+            <label for="txtAlias">Alias:</label>
+            <input id="txtAlias" type="text" readonly="readonly" class="form-control" />
+        </div>
+
+        <div>
+            <label for="txtLastName">Apellido:</label>
+            <input id="txtLastName" type="text" readonly="readonly" class="form-control" />
+        </div>
+
+        <div>
+            <label for="txtDateOfBirth">Fecha de nacimiento:</label>
+            <input id="txtDateOfBirth" type="text" readonly="readonly" class="form-control" />
+        </div>
+
+        <div>
+            <label for="txtHiringDate">Fecha de contratación:</label>
+            <input id="txtHiringDate" type="text" readonly="readonly" class="form-control" />
+        </div>
+
+        <div>
+            <label for="txtStatus">Estado:</label>
+            <input id="txtStatus" type="text" readonly="readonly" class="form-control" />
+        </div>
+    </form>
+</div>

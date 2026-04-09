@@ -1,0 +1,98 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor Accessor
+
+@{
+    ViewData["Title"] = "Inicio";
+
+    var userName = Accessor.HttpContext.Session.GetString("UserName");
+    var rol = Accessor.HttpContext.Session.GetString("Rol");
+    var fullName = Accessor.HttpContext.Session.GetString("FullName");
+}
+
+<div class="container py-5">
+
+    @if (userName == null)
+    {
+        <div class="text-center">
+            <h2>No has iniciado sesión</h2>
+            <a class="btn btn-primary mt-3" asp-controller="Login" asp-action="Login">Ir a Login</a>
+        </div>
+    }
+    else
+    {
+        <div class="text-center mb-5">
+            <h1 class="display-4">
+                Bienvenido @fullName 👋
+            </h1>            
+        </div>
+
+        @* ADMIN *@
+        @if (rol?.ToLower() == "admin")
+        {
+            <div class="card shadow p-4 mb-4">
+                <h3>Panel de Administrador</h3>
+                <p>
+                    Tienes acceso completo al sistema. Puedes gestionar usuarios,
+                    pacientes y la operación general de Cliniclick.
+                </p>
+
+                <a class="btn btn-primary"
+                       asp-controller="Patients"
+                       asp-action="PatientList">
+                    Ver pacientes
+                </a>
+                <a class="btn btn-primary"
+                       asp-controller="Appointments"
+                       asp-action="CreateAppointment">
+                    Crear cita
+                </a>
+                <a class="btn btn-primary"
+                       asp-controller="Employees"
+                       asp-action="EmployeeList">
+                    Lista de empleados
+                </a>
+            </div>
+        }
+
+        @* DOCTOR *@
+        else if (rol?.ToLower() == "doctor")
+        {
+            <div class="card shadow p-4 mb-4">
+                <h3>Panel del Doctor</h3>
+                <p>
+                    Aquí puedes revisar tus citas programadas, historial de pacientes
+                    y gestionar tu agenda médica.
+                </p>
+
+                <a class="btn btn-success">
+                    Ver citas
+                </a>
+            </div>
+        }
+
+        @* PATIENT *@
+        else if (rol?.ToLower() == "patient")
+        {
+            <div class="card shadow p-4 mb-4">
+                <h3>Panel del Paciente</h3>
+                <p>
+                    Desde aquí puedes consultar tus citas, ver tu historial médico
+                    y agendar nuevas consultas.
+                </p>
+
+                <a class="btn btn-info">
+                    Mis citas
+                </a>
+            </div>
+        }
+
+        @* UNKNOWN ROLE (just in case) *@
+        else
+        {
+            <div class="alert alert-warning text-center">
+                Rol no reconocido en el sistema.
+            </div>
+        }
+    }
+
+</div>

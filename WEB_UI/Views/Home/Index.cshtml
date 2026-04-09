@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container py-5">
+    <div class="row align-items-center">
+        
+        <div class="col-md-6 mb-4">
+            <h1 class="display-4 fw-bold text-primary">Cliniclick</h1>
+            <h3 class="mb-3">Gestión inteligente de citas y pacientes</h3>
+
+            <p class="lead">
+                Cliniclick es una plataforma diseñada para facilitar la administración de consultorios y clínicas,
+                permitiendo gestionar pacientes, citas médicas y la información esencial del día a día de forma rápida y ordenada.
+            </p>
+
+            <p>
+                Con Cliniclick, el personal autorizado puede llevar el control de los pacientes,
+                organizar agendas médicas y mejorar la experiencia de atención mediante una herramienta centralizada y fácil de usar.
+            </p>
+
+            <ul class="list-group list-group-flush mt-4">
+                <li class="list-group-item">✅ Administración de pacientes</li>
+                <li class="list-group-item">✅ Gestión de citas médicas</li>
+                <li class="list-group-item">✅ Acceso según roles de usuario</li>
+                <li class="list-group-item">✅ Interfaz clara y práctica para uso diario</li>
+            </ul>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Iniciar sesión</h2>
+
+                    <div id="validations" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label for="UserName" class="form-label">Nombre de usuario</label>
+                        <input id="UserName" class="form-control" type="text" placeholder="Ingrese su usuario" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Password" class="form-label">Contraseña</label>
+                        <input id="Password" class="form-control" type="password" placeholder="Ingrese su contraseña" />
+                    </div>
+
+                    <div class="d-grid">
+                        <button id="btnLogin" class="btn btn-primary">Ingresar</button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a asp-controller="Login" asp-action="RecuperarContrasena">¿Olvidó su contraseña?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/login/home-login.js"></script>
+}

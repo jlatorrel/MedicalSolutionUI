@@ -1,0 +1,51 @@
+﻿@model User
+
+@{
+    ViewBag.Title = "";
+    Layout = "../Shared/_Layout_Login.cshtml";
+}
+
+@section Scripts {
+    <script src="~/js/pages/login/login.js"></script>
+}
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "loginForm" }))
+{
+    <h2>Cliniclick <br /> Ingresa tu usuario y contraseña</h2>
+
+    <div>
+        @if (ViewBag.Message != null)
+        {
+            <div id="validations" style="color:red">@ViewBag.Message</div>
+        }
+    </div>
+
+    <table>
+        <tr>
+            <td>@Html.LabelFor(u => u.UserName, "User Id:")</td>
+            <td>
+                @Html.TextBoxFor(u => u.UserName,
+                new { id = "UserName", @class = "form-control" })
+        </td>
+    </tr>
+
+    <tr>
+        <td>@Html.LabelFor(u => u.Password, "Password:")</td>
+        <td>
+            @Html.PasswordFor(u => u.Password,
+                        new { id = "Password", @class = "form-control" })
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <button id="btnLogin" type="button" class="btn btn-success">
+                Login
+            </button>
+        </td>
+    </tr>
+</table>
+
+<div id="loginMessage" style="color:red;"></div>
+    }
+

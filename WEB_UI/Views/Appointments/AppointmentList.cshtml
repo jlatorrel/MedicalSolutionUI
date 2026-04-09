@@ -1,0 +1,41 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor Accessor
+
+@{
+    var rol = Accessor.HttpContext.Session.GetString("Rol")?.Trim().ToLower();
+    var patientId = Accessor.HttpContext.Session.GetInt32("PatientId");
+    var fullName = Accessor.HttpContext.Session.GetString("FullName");
+    var patientData = Accessor.HttpContext.Session.GetString("PatientData");
+}
+
+@section Scripts {
+    <script>
+        sessionStorage.setItem("Rol", "@(rol ?? "")");
+        sessionStorage.setItem("patientId", "@(patientId?.ToString() ?? "")");
+        sessionStorage.setItem("PatientData", "@(patientData ?? fullName ?? "")");
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
+    <script src="~/js/pages/appointments/griddefinition.js"></script>
+    <script src="~/js/pages/appointments/appointmentlist.js"></script>
+}
+
+<div>
+    <div>
+        <label for="txtPacientData">Paciente:</label>
+        <input id="txtPacientData" type="text" readonly="readonly" class="form-control" />
+    </div>
+</div>
+
+<div class="text-center">
+    <h4 class="display-4">Citas</h4>
+</div>
+
+@if (rol == "admin" || rol == "doctor")
+{
+    <div class="form-group">
+        <button type="button" class="btn btn-success" id="btnCreate">Crear cita</button>
+    </div>
+}
+
+<div id="myGridAppointments" style="height: 300px; width:70%;" class="ag-theme-alpine"></div>
